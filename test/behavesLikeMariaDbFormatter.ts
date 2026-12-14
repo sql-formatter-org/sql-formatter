@@ -191,4 +191,15 @@ export default function behavesLikeMariaDbFormatter(format: FormatFn) {
       GRANT ALL ON *.* TO user2;
     `);
   });
+
+  // Issue #1005
+  it('formats FOR UPDATE clause', () => {
+    expect(format(`SELECT * FROM tbl FOR UPDATE;`)).toBe(dedent`
+      SELECT
+        *
+      FROM
+        tbl
+      FOR UPDATE;
+    `);
+  });
 }
